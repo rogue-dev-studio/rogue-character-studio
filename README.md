@@ -1,11 +1,31 @@
-# Rogue Character Studio v39 · GitHub Pages
+# Rogue Character Studio v39
 
-Ekstrak ZIP. Salin semua isi folder hasil ekstraksi ke root repositori, termasuk .nojekyll dan .gitattributes. Pastikan index.html sejajar dengan folder assets, css, js, licenses dan vision. Gunakan Git atau GitHub Desktop untuk mengirim seluruh file ke branch main.
+Rogue Character Studio adalah aplikasi web untuk membuat dan mengekspor karakter 3D. Aplikasi ini berjalan sebagai situs statis, jadi tidak memerlukan npm atau proses build.
 
-Di Settings → Pages → Build and deployment, pilih Deploy from a branch, main, /(root), lalu Save. Buka alamat yang muncul setelah deployment selesai. Tidak perlu npm atau proses build.
+## Publikasi dengan GitHub Pages
 
-Untuk pengujian lokal jalankan `python -m http.server 8000` dari folder ini lalu buka http://localhost:8000/. Gunakan browser WebGL 2. Membuka index.html langsung melalui file:// tidak didukung.
+Pastikan isi situs berada langsung di root repositori, sejajar dengan `index.html`. Sertakan `.nojekyll`, `.gitattributes`, serta folder `assets`, `css`, `js`, `licenses`, dan `vision`. Jika menggunakan ZIP rilis, ekstrak dahulu lalu salin isi folder hasil ekstraksi ke root repositori—jangan menaruhnya di subfolder tambahan.
 
-Aset karakter dimuat sesuai permintaan melalui worker. Analisis foto berjalan di browser dan mengunduh dependensi dari vision saat dibutuhkan. Penggunaan pertama membutuhkan koneksi ke server. Preset lokal terikat ke origin browser. Cadangkan preset dari v38 sebelum berpindah.
+Di repositori GitHub, buka **Settings → Pages**. Pada **Build and deployment**, pilih **Deploy from a branch**, lalu atur branch `master` dan folder `/(root)`, kemudian pilih **Save**. Setelah deployment selesai, buka [halaman Rogue Character Studio](https://rogue-dev-studio.github.io/rogue-character-studio/). Tidak perlu menjalankan proses build.
 
-Seluruh isi folder situs dapat diakses pengunjung. Jangan simpan foto pribadi atau token di repositori. Pertahankan pemberitahuan di licenses dan kode sumber. Periksa ketentuan distribusi setiap aset sebelum publikasi. Kredit ekspor memuat nama Aris Hadisopiyan dan Rogue Dev Studio.
+## Menjalankan secara lokal
+
+Dari root folder situs, jalankan:
+
+```powershell
+python -m http.server 8000
+```
+
+Kemudian buka <http://localhost:8000/> di browser yang mendukung WebGL 2. Membuka `index.html` langsung melalui `file://` tidak didukung.
+
+## Aset, analisis foto, dan preset
+
+Aset karakter dimuat sesuai kebutuhan. Analisis foto diproses di browser; model yang diperlukan dimuat dari folder `vision` saat fitur digunakan. Penggunaan pertama memerlukan koneksi internet untuk memuat model tersebut.
+
+Preset tersimpan di browser dan terikat pada origin situs. Cadangkan preset dari v38 sebelum berpindah ke v39.
+
+## Lisensi dan privasi
+
+Seluruh isi situs dapat diakses publik. Jangan menyimpan foto pribadi, token, atau data rahasia di repositori. Pertahankan pemberitahuan lisensi di folder `licenses` dan kode sumber, serta periksa ketentuan setiap aset sebelum mendistribusikan hasil ekspor. Ketentuan dan atribusi untuk data motion capture CMU tercantum di `licenses/credits.txt`.
+
+Kredit ekspor mencantumkan Aris Hadisopiyan dan Rogue Dev Studio.
